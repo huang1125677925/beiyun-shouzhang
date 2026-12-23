@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="统计与设置"
+            android:textColor="@color/textMain"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView android:id="@+id/tvStatsMonthTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/textMain" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvHStatsLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/husbandColor" android:textSize="13sp" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressH" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" app:indicatorColor="@color/husbandColor" app:trackColor="@color/husbandBg" app:trackCornerRadius="4dp" />
+                <TextView android:id="@+id/tvWStatsLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/wifeColor" android:textSize="13sp" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressW" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" app:indicatorColor="@color/wifeColor" app:trackColor="@color/wifeBg" app:trackCornerRadius="4dp" />
+                <TextView android:id="@+id/tvStreak" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:textColor="@color/textSub" android:textSize="13sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="近 14 天基础体温曲线" android:textColor="@color/textMain" android:textSize="15sp" android:textStyle="bold" />
+                <com.chuangge.yunyu.TempChartView
+                    android:id="@+id/tempChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginTop="8dp" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="提示：在日历里点选日期可记录体温；紫色圆点表示当天排卵试纸为阳性/强阳。" android:textColor="@color/textSub" android:textSize="11sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="近 30 天备孕小结" android:textColor="@color/textMain" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvFertilitySummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:lineSpacingMultiplier="1.4" android:textColor="@color/textMain" android:textSize="14sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="成员昵称（可改成你们平时的称呼）" android:textColor="@color/textMain" android:textSize="15sp" android:textStyle="bold" />
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="老公昵称">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etHusbandName" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:hint="老婆昵称">
+                    <com.google.android.material.textfield.TextInputEditText android:id="@+id/etWifeName" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveNames" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end" android:layout_marginTop="6dp" android:text="保存昵称" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="数据备份与导出" android:textColor="@color/textMain" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="数据只保存在手机本地。换手机或重装前请先导出完整备份 JSON 文件发给自己，再在新手机导入即可恢复全部记录。" android:textColor="@color/textSub" android:textSize="12sp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnExportJson" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="导出完整备份（JSON）" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnImportJson" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="从备份文件恢复数据" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnExportPregCsv" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="导出备孕/体温表格（Excel CSV）" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/btnExportMedCsv" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="导出服药打卡表格（Excel CSV）" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:lineSpacingMultiplier="1.3"
+            android:text="免责声明：本应用仅用于夫妻日常服药与备孕情况记录，不构成任何医疗诊断或用药建议。药物与补剂请遵医嘱服用；排卵期与易孕期为按月经周期推算的参考值，实际排卵可能受情绪、作息、疾病等影响提前或推迟。"
+            android:textColor="@color/textSub"
+            android:textSize="11sp" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
